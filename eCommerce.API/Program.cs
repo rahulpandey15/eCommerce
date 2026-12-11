@@ -79,6 +79,7 @@ namespace eCommerce.API
 
 
             builder.Services.AddApplication();
+            builder.Services.AddPresentationDependencies();
             builder.Services.AddInfrastructure(
                 builder.Configuration.GetConnectionString("DatabaseConnection")!);
 

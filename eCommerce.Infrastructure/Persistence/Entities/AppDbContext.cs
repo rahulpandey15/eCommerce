@@ -43,5 +43,8 @@ namespace eCommerce.Infrastructure.Persistence.Entities
 
         public DbSet<RefreshToken> RefreshTokens { get; set; }
 
+        public DbSet<OrderSaga> OrderSagas { get; set; }
+        public DbSet<OrderSagaLogEntry> OrderSagaLogEntries { get; set; }
+
     }
 }

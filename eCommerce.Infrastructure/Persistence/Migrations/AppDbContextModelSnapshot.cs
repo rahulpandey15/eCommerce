@@ -215,6 +215,87 @@ namespace eCommerce.Infrastructure.Migrations
                     b.ToTable("OrderItems");
                 });
 
+            modelBuilder.Entity("eCommerce.Infrastructure.Persistence.Entities.OrderSaga", b =>
+                {
+                    b.Property<Guid>("SagaId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("FailureReason")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ItemsJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int?>("OrderId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("OrderNumber")
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("PaymentReference")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<decimal>("TotalAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("UpdatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("SagaId");
+
+                    b.HasIndex("Status");
+
+                    b.ToTable("OrderSagas", (string)null);
+                });
+
+            modelBuilder.Entity("eCommerce.Infrastructure.Persistence.Entities.OrderSagaLogEntry", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("AtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Detail")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Outcome")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<Guid>("SagaId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Step")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SagaId");
+
+                    b.ToTable("OrderSagaLogEntries", (string)null);
+                });
+
             modelBuilder.Entity("eCommerce.Infrastructure.Persistence.Entities.OutboxMessage", b =>
                 {
                     b.Property<long>("Id")
@@ -554,6 +635,15 @@ namespace eCommerce.Infrastructure.Migrations
                     b.Navigation("Product");
                 });
 
+            modelBuilder.Entity("eCommerce.Infrastructure.Persistence.Entities.OrderSagaLogEntry", b =>
+                {
+                    b.HasOne("eCommerce.Infrastructure.Persistence.Entities.OrderSaga", null)
+                        .WithMany("LogEntries")
+                        .HasForeignKey("SagaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("eCommerce.Infrastructure.Persistence.Entities.Product", b =>
                 {
                     b.HasOne("eCommerce.Infrastructure.Persistence.Entities.Category", "Category")
@@ -573,6 +663,11 @@ namespace eCommerce.Infrastructure.Migrations
             modelBuilder.Entity("eCommerce.Infrastructure.Persistence.Entities.Order", b =>
                 {
                     b.Navigation("OrderItems");
+                });
+
+            modelBuilder.Entity("eCommerce.Infrastructure.Persistence.Entities.OrderSaga", b =>
+                {
+                    b.Navigation("LogEntries");
                 });
 #pragma warning restore 612, 618
         }
